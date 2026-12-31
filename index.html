@@ -29,7 +29,9 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(-
 .pt-top h2{font-family:var(--font-anthropic-serif);font-weight:400;font-size:22px;line-height:1.25;margin:0}
 .pt-x{flex:none;width:40px;height:40px;margin:-6px -8px 0 0;border:0;background:none;color:inherit;font-size:24px;line-height:1;cursor:pointer;border-radius:8px}
 .pt-x:focus-visible,.pt-d a:focus-visible,.pt-copy:focus-visible{outline:2px solid var(--color-fg);outline-offset:1px}
-.pt-s{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px}
+.pt-s{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:10px 8px}
+.pt-id{color:inherit;text-underline-offset:3px;font-variant-numeric:tabular-nums}
+.pt-l small.fs-bad{color:var(--color-bad)}
 .pt-s b{display:block;font-weight:400;font-size:19px;font-variant-numeric:tabular-nums}
 .pt-s span,.pt-n{color:var(--color-fg-muted);font-size:12.5px;line-height:1.5}
 .pt-n{margin:0}
@@ -105,6 +107,16 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(-
 .fs-t th:last-child,.fs-t td:last-child{padding-right:0}
 .fs-t td.go{font-weight:var(--cds-font-weight-medium)}
 .fs-pill{display:inline-block;min-width:38px;text-align:center;border-radius:5px;padding:2px 6px}
+.fs-h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:6px 0 0}
+#shipments .fs-t th:nth-child(1){width:22%}
+#shipments .fs-t th:nth-child(2){width:36%}
+#shipments .fs-t th:nth-child(3){width:12%}
+#shipments .fs-t td{white-space:normal;line-height:1.35;vertical-align:top}
+#shipments .fs-t :is(th,td):nth-child(4){padding-left:24px}
+#shipments .fs-clear{justify-self:start;padding-left:0}
+.fs-t small{display:block;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.fs-t small.fs-narrow{display:none}
+.fs-bad{color:var(--color-bad);font-weight:var(--cds-font-weight-medium)}
 .fs-msg{color:var(--color-fg-muted);text-align:left!important;white-space:normal!important}
 .fs-note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0;line-height:1.5;max-width:80ch}
 .fs-d summary{cursor:pointer;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
@@ -129,6 +141,13 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(-
 .fs-t td:first-child{white-space:normal;line-height:1.3}
 .fs-t th:first-child{width:26%}
 #plan .fs-t th:nth-child(2){width:23%}
+#shipments .fs-t th:nth-child(1){width:33%}
+#shipments .fs-t td:first-child{font-size:11px}
+#shipments .fs-t th:nth-child(2){width:27%}
+#shipments .fs-t th:nth-child(3){width:11%}
+#shipments .fs-t :is(th,td):nth-child(4){padding-left:10px}
+.fs-t small{font-size:11px}
+.fs-t small.fs-narrow{display:block}
 .fs-pill{min-width:0;width:100%;box-sizing:border-box;padding:2px 0}
 }
 </style>
@@ -157,7 +176,26 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(-
 <div class="fs-card" id="kpi-stock" data-embeddable><div class="fs-kl">Ready to sell</div><div class="fs-kv dash-skeleton" data-draw="k-stock" data-source="summary" data-row="0" data-field="stock">—</div><div class="fs-kn">units at Amazon</div></div>
 <div class="fs-card" id="kpi-pace" data-embeddable><div class="fs-kl">Sold per day</div><div class="fs-kv dash-skeleton" data-draw="k-pace" data-source="summary" data-row="0" data-field="per_day">—</div><div class="fs-kn">last 7 days</div></div>
 <div class="fs-card" id="kpi-out" data-embeddable><div class="fs-kl">Out of stock</div><div class="fs-kv dash-skeleton" data-draw="k-out" data-source="summary" data-row="0" data-field="out">—</div><div class="fs-kn">product and city pairs</div></div>
-<div class="fs-card" id="kpi-coming" data-embeddable><div class="fs-kl">On the way to Amazon</div><div class="fs-kv dash-skeleton" data-draw="k-coming" data-source="summary" data-row="0" data-field="coming">—</div><div class="fs-kn">units</div></div>
+<div class="fs-card" id="kpi-coming" data-embeddable><div class="fs-kl">On the way to Amazon</div><div class="fs-kv dash-skeleton" data-draw="k-coming" data-source="summary" data-row="0" data-field="coming">—</div><div class="fs-kn">units picked up or being received</div></div>
+</section>
+
+<section class="fs-sec" id="shipments">
+<h2 class="fs-h">Shipments to Amazon</h2>
+<div class="fs-kpis">
+<div class="fs-card" id="ship-created" data-embeddable><div class="fs-kl">Created, not picked up</div><div class="fs-kv dash-skeleton" data-draw="s-created" data-source="flow" data-row="0" data-field="created">—</div><div class="fs-kn" data-draw="sn-created">units</div></div>
+<div class="fs-card" id="ship-cancelled" data-embeddable><div class="fs-kl">Pickup cancelled</div><div class="fs-kv dash-skeleton" data-draw="s-cancelled" data-source="flow" data-row="0" data-field="cancelled">—</div><div class="fs-kn" data-draw="sn-cancelled">units</div></div>
+<div class="fs-card" id="ship-transit" data-embeddable><div class="fs-kl">In transit</div><div class="fs-kv dash-skeleton" data-draw="s-transit" data-source="flow" data-row="0" data-field="transit">—</div><div class="fs-kn" data-draw="sn-transit">units</div></div>
+<div class="fs-card" id="ship-receiving" data-embeddable><div class="fs-kl">Being received</div><div class="fs-kv dash-skeleton" data-draw="s-receiving" data-source="flow" data-row="0" data-field="receiving">—</div><div class="fs-kn" data-draw="sn-receiving">units</div></div>
+</div>
+<p class="fs-note" data-unsure hidden><b data-draw="s-unconfirmed" data-source="flow" data-row="0" data-field="unconfirmed">—</b> more units have a courier booked, but the pickup is not confirmed yet.</p>
+<p class="fs-note" data-old hidden><b>These courier updates are more than a day old.</b> Some shipments may have moved since.</p>
+<h3 class="fs-h3">Not picked up yet</h3>
+<table class="fs-t" data-source="stuck" data-row-key="id">
+<thead><tr><th class="l" data-field="id">Shipment</th><th class="l" data-field="product">Going to</th><th data-field="units">Units</th><th class="l" data-field="state">Status</th></tr></thead>
+<tbody data-draw="stuckrows"></tbody>
+</table>
+<button type="button" class="fs-clear" data-more hidden></button>
+<p class="fs-note">Courier updates last read <span data-draw="courier" data-source="summary" data-row="0" data-field="courier_to">—</span>.</p>
 </section>
 
 <section class="fs-sec" id="cities">
@@ -180,19 +218,19 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(-
 <label>Show <select class="dash-select" data-ctl="show"><option value="need">Needs stock</option><option value="all">Everything</option></select></label>
 </div>
 <table class="fs-t" data-source="plan" data-row-key="city,product">
-<thead><tr><th class="l" data-field="product">Product</th><th class="l" data-field="city">City</th><th data-field="sellable">Stock</th><th class="fs-wide" data-field="pace">Sold per day</th><th data-field="days_left">Days left</th><th class="fs-wide" data-field="runs_out">Runs out</th><th data-field="on_the_way">On the way</th><th data-field="send">Send</th><th class="fs-wide" data-field="planned">Not shipped yet</th></tr></thead>
+<thead><tr><th class="l" data-field="product">Product</th><th class="l" data-field="city">City</th><th data-field="sellable">Stock</th><th class="fs-wide" data-field="pace">Sold per day</th><th data-field="days_left">Days left</th><th class="fs-wide" data-field="runs_out">Runs out</th><th data-field="on_the_way">On the way</th><th data-field="send">Send</th><th class="fs-wide" data-field="planned">Not picked up yet</th></tr></thead>
 <tbody data-draw="planrows"></tbody>
 </table>
-<p class="fs-note">Send is what the city still needs after its stock and the units on the way.<span class="fs-wide"> Not shipped yet shows shipments already made for that city that have not left, so they count towards Send.</span></p>
+<p class="fs-note">Send is what the city still needs after its stock and the units on the way. Shipments not picked up yet are not taken off, so get those moving first: they count towards Send.</p>
 </section>
 
 <section class="fs-sec" id="supply">
 <h2 class="fs-h">Is enough already on the way?</h2>
-<p class="fs-lead" data-supply="enough" hidden>Yes. Every product shown has enough for the days picked above, counting units on the way and not shipped yet. Any gaps are in how the stock is spread across cities.</p>
+<p class="fs-lead" data-supply="enough" hidden>Yes. Every product shown has enough for the days picked above, counting units on the way and shipments not picked up yet. Any gaps are in how the stock is spread across cities.</p>
 <p class="fs-lead" data-supply="short" hidden>Not for every product. The ones at the top need more stock than is planned.</p>
 <p class="fs-note">Always all of India together, even with a city picked.</p>
 <table class="fs-t" data-source="supply" data-row-key="product">
-<thead><tr><th class="l" data-field="product">Product</th><th class="fs-wide" data-field="pace">Sold per day</th><th data-field="need">Needed</th><th data-field="stock_now">In stock now</th><th data-field="on_the_way">On the way</th><th data-field="planned">Not shipped yet</th><th data-field="arrange">Still to arrange</th></tr></thead>
+<thead><tr><th class="l" data-field="product">Product</th><th class="fs-wide" data-field="pace">Sold per day</th><th data-field="need">Needed</th><th data-field="stock_now">In stock now</th><th data-field="on_the_way">On the way</th><th data-field="planned">Not picked up yet</th><th data-field="arrange">Still to arrange</th></tr></thead>
 <tbody data-draw="supplyrows"></tbody>
 </table>
 </section>
@@ -203,6 +241,9 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(-
 <li>Sold per day uses the last 7 days, counting only days the city had stock. Once a city is down to 5 units or fewer, the higher of the 7-day and 30-day rates is used, because an empty shelf cannot sell.</li>
 <li>Stock is Amazon’s count at the end of the last sales day, plus units received since. Units sold after that day are not taken off yet, so it can read slightly high.</li>
 <li>Send is the daily rate times the days picked, less the city’s stock and the units on the way to it.</li>
+<li>Amazon calls a shipment “In transit” as soon as a courier is booked. Here it counts as in transit only once the courier has picked up at least one box.</li>
+<li>Created means the courier is not booked yet, or is booked and has not come. Being received counts only the units Amazon has still to count.</li>
+<li>Pickups come from the courier updates on Seller Central, read a few times a day. A shipment not read yet shows as pickup not confirmed.</li>
 <li>Damaged and other unsellable units are left out.</li>
 <li>Mumbai is Bhiwandi, and Gurugram covers the Delhi area.</li>
 </ul></details>
@@ -272,7 +313,7 @@ dash.calc('summary', {
       as_of: everything.length ? everything[0].as_of : null, pairs: stock.length, stock: add(stock, 'sellable'),
       per_day: Math.round(add(stock, 'shipped_7d') / 7), urgent: urgent.length,
       out: stock.filter((r) => r.sellable === 0 && r.pace > 0).length, coming: add(stock, 'on_the_way'),
-      top_product: top.product ?? null, top_city: top.city ?? null, top_pace: top.pace ?? null, top_stock: top.sellable ?? null, top_coming: top.on_the_way ?? null, received_to: everything.length ? everything[0].received_to : null
+      top_product: top.product ?? null, top_city: top.city ?? null, top_pace: top.pace ?? null, top_stock: top.sellable ?? null, top_coming: top.on_the_way ?? null, received_to: everything.length ? everything[0].received_to : null, courier_to: everything.length ? everything[0].courier_to : null
     }];
   }
 });
@@ -303,7 +344,7 @@ dash.calc('plan', {
   }
 });
 dash.calc('supply', {
-  title: 'Needed against stock and units on the way', description: 'All India: daily rate times the days picked, less stock, units on the way and units not shipped yet',
+  title: 'Needed against stock and units on the way', description: 'All India: daily rate times the days picked, less stock, units on the way and units not picked up yet',
   inputs: ['items'],
   fn: (products) => {
     const cover = Number(dash.params().cover) || 30;
@@ -312,6 +353,32 @@ dash.calc('supply', {
       return {product: r.product, pace: r.pace, need, stock_now: r.stock_now, on_the_way: r.on_the_way, planned: r.planned,
         arrange: Math.max(0, need - r.stock_now - r.on_the_way - r.planned)};
     }).sort((a, b) => b.arrange - a.arrange || b.pace - a.pace);
+  }
+});
+
+dash.calc('stuck', {
+  title: 'Open shipments with the filters applied', description: 'One row per shipment and stage, adding up the products picked',
+  inputs: ['shipments', 'view'],
+  fn: (shipments, view) => {
+    const {brand, city, product, level} = dash.params();
+    const seen = new Set(view.map((r) => r.city + '|' + r.product)), by = new Map();
+    for (const r of shipments) {
+      if ((brand && r.brand !== brand) || (city && r.city !== city) || (product && r.product !== product) || (level && !seen.has(r.city + '|' + r.product)) || !(r.units > 0)) continue;
+      const s = by.get(r.id) || {...r, units: 0, names: []};
+      s.units += r.units; s.names.push(r.product); by.set(r.id, s);
+    }
+    const order = ['cancelled', 'waiting', 'unconfirmed', 'created', 'transit', 'receiving'];
+    return [...by.values()].map(({names, ...s}) => ({...s, product: names.length > 2 ? names.length + ' products' : names.join(', '), state: s.grp}))
+      .sort((a, b) => order.indexOf(a.grp) - order.indexOf(b.grp) || String(a.since || '').localeCompare(String(b.since || '')) || b.units - a.units);
+  }
+});
+dash.calc('flow', {
+  title: 'Units and shipments at each stage', description: 'Adds up the open shipments shown',
+  inputs: ['stuck'],
+  fn: (rows) => {
+    const units = (...g) => rows.filter((r) => g.includes(r.grp)).reduce((a, r) => a + r.units, 0), count = (...g) => rows.filter((r) => g.includes(r.grp)).length;
+    return [{created: units('created', 'waiting'), cancelled: units('cancelled'), transit: units('transit'), receiving: units('receiving'), unconfirmed: units('unconfirmed'),
+      created_n: count('created', 'waiting'), nocourier_n: count('created'), cancelled_n: count('cancelled'), transit_n: count('transit'), receiving_n: count('receiving')}];
   }
 });
 
@@ -340,7 +407,8 @@ const one = (name, field, fmt) => dash.draw(name, (el) => {
 });
 one('k-stock', 'stock', num); one('k-pace', 'per_day', num); one('k-out', 'out', num); one('k-coming', 'coming', num);
 one('n-urgent', 'urgent', num); one('top-product', 'top_product', String); one('top-city', 'top_city', String);
-one('top-pace', 'top_pace', rate); one('top-stock', 'top_stock', num); one('top-coming', 'top_coming', num); one('received', 'received_to', (s) => d3.utcFormat('%-d %b, %-I:%M %p')(new Date(s.replace(' ', 'T') + 'Z')).replace('AM', 'am').replace('PM', 'pm')); one('asof', 'as_of', day);
+one('top-pace', 'top_pace', rate); one('top-stock', 'top_stock', num); one('top-coming', 'top_coming', num); const clock = (s) => d3.utcFormat('%-d %b, %-I:%M %p')(new Date(s.replace(' ', 'T') + 'Z')).replace('AM', 'am').replace('PM', 'pm');
+one('received', 'received_to', clock); one('courier', 'courier_to', clock); one('asof', 'as_of', day);
 
 const picks = () => dash.params();
 dash.onData(() => {
@@ -436,7 +504,7 @@ dash.draw('matrix', (el) => {
       td.textContent = metric === 'days_left' ? (st === 'out' ? 'Out' : st === 'idle' ? '–' : num(r.days_left)) : metric === 'pace' ? rate(r.pace) : num(r[metric]);
       mark(td, 'stock', metric, 'city=' + enc(c) + '&product=' + enc(p));
       td.addEventListener('pointerenter', () => tip.show(td, p + ', ' + c, [
-        num(r.sellable) + ' in stock' + (r.arrived ? ', ' + num(r.arrived) + ' just received' : ''), num(r.on_the_way) + ' on the way', rate(r.pace) + ' sold per day',
+        num(r.sellable) + ' in stock' + (r.arrived ? ', ' + num(r.arrived) + ' just received' : ''), num(r.on_the_way) + ' on the way' + (r.planned ? ', ' + num(r.planned) + ' not picked up yet' : ''), rate(r.pace) + ' sold per day',
         st === 'out' ? 'Out of stock' : st === 'idle' ? 'No recent sales' : r.days_left === 0 ? 'Less than a day left' : num(r.days_left) + (r.days_left === 1 ? ' day' : ' days') + ' left, until ' + until(r),
         num(r.shipped_30d) + ' sold in 30 days']));
       td.addEventListener('pointerleave', tip.hide);
@@ -444,6 +512,48 @@ dash.draw('matrix', (el) => {
     });
     body.append(tr);
   });
+});
+
+/* Shipments: what each stage is called, and since when */
+const stage = (s) => {
+  const on = s.since ? day(s.since) : '';
+  if (s.grp === 'cancelled') return ['Pickup cancelled', on && 'on ' + on];
+  if (s.grp === 'waiting') return ['Waiting for pickup', on && 'since ' + on];
+  if (s.grp === 'unconfirmed') return ['Pickup not confirmed', ''];
+  if (s.grp === 'created') return ['Courier not booked', ''];
+  if (s.grp === 'transit') return ['In transit', s.moved < s.boxes ? num(s.moved) + ' of ' + num(s.boxes) + ' boxes picked up' : s.last_on ? (s.last_city ? 'last seen in ' + s.last_city + ', ' : 'last update ') + day(s.last_on) : ''];
+  return [s.received >= s.shipped ? 'All received' : 'Being received', ''];
+};
+const flow = (name, fmt) => dash.draw(name, (el) => {
+  const g = dash.data('flow'); el.classList.toggle('dash-skeleton', g.status === 'loading' && el.classList.contains('fs-kv'));
+  el.textContent = g.status === 'ok' && g.data[0] ? fmt(g.data[0]) : el.classList.contains('fs-kv') ? '—' : 'units';
+});
+const ships = (n) => 'units in ' + num(n) + (n === 1 ? ' shipment' : ' shipments');
+['created', 'cancelled', 'transit', 'receiving', 'unconfirmed'].forEach((f) => flow('s-' + f, (r) => num(r[f])));
+['cancelled', 'transit', 'receiving'].forEach((f) => flow('sn-' + f, (r) => ships(r[f + '_n'])));
+flow('sn-created', (r) => ships(r.created_n) + (r.nocourier_n ? ', ' + num(r.nocourier_n) + ' with no courier booked' : ''));
+let allShips = false;
+const moreShips = document.querySelector('[data-more]');
+const drawStuck = (el) => {
+  const wait = !ready(el, ['stuck'], 4), rows = wait ? [] : dash.data('stuck').data.filter((r) => r.grp !== 'transit' && r.grp !== 'receiving');
+  moreShips.hidden = rows.length <= 8; moreShips.textContent = allShips ? 'Show fewer' : 'Show all ' + num(rows.length) + ' shipments';
+  if (wait) return;
+  if (!rows.length) { const tr = make('tr'), td = make('td', 'fs-msg', 'Nothing is waiting for a pickup.'); td.colSpan = 4; tr.append(td); el.replaceChildren(tr); return; }
+  el.replaceChildren(...(allShips ? rows : rows.slice(0, 8)).map((r) => {
+    const tr = make('tr'), id = make('td', 'l'), to = make('td', 'l'), st = make('td', 'l'), [now, since] = stage(r), name = make('span', '', r.id);
+    tr.dataset.key = r.id; name.dataset.ship = r.id; id.append(name);
+    to.append(document.createTextNode(r.city), make('small', '', r.product));
+    st.append(make('span', r.grp === 'cancelled' ? 'fs-bad' : '', now)); if (since) st.append(make('small', '', since));
+    tr.append(id, to, make('td', '', num(r.units)), st);
+    return tr;
+  }));
+};
+dash.draw('stuckrows', drawStuck);
+moreShips.addEventListener('click', () => { allShips = !allShips; document.querySelectorAll('[data-draw="stuckrows"]').forEach(drawStuck); if (typeof openable === 'function') openable(); });
+dash.onData(() => {
+  const f = dash.data('flow'), g = dash.data('summary'), read = g.status === 'ok' && g.data[0].courier_to;
+  document.querySelectorAll('[data-unsure]').forEach((p) => { p.hidden = !(f.status === 'ok' && f.data[0].unconfirmed > 0); });
+  document.querySelectorAll('[data-old]').forEach((p) => { p.hidden = !read || Date.now() - Date.parse(read.replace(' ', 'T') + ':00+05:30') < 864e5; });
 });
 
 const cell = (text, cls) => make('td', cls, text);
@@ -456,7 +566,8 @@ dash.draw('planrows', (el) => {
     const tr = make('tr'), st = state(r), d = make('td');
     tr.dataset.key = [r.city, r.product].map(encodeURIComponent).join(',');
     d.append(make('span', 'fs-pill s-' + st, st === 'out' ? 'Out' : st === 'idle' ? '–' : num(r.days_left)));
-    tr.append(cell(r.product, 'l'), cell(r.city, 'l'), cell(num(r.sellable)), cell(rate(r.pace), 'fs-wide'), d,
+    const name = cell(r.product, 'l'); if (r.planned && r.send) name.append(make('small', 'fs-narrow', num(r.planned) + ' not picked up'));
+    tr.append(name, cell(r.city, 'l'), cell(num(r.sellable)), cell(rate(r.pace), 'fs-wide'), d,
       cell(r.days_left === 0 ? 'Now' : st === 'idle' ? '–' : until(r), 'fs-wide'), cell(r.on_the_way ? num(r.on_the_way) : '–'), cell(r.send ? num(r.send) : '–', 'go'), cell(r.planned ? num(r.planned) : '–', 'fs-wide'));
     return tr;
   }));
@@ -473,12 +584,13 @@ dash.draw('supplyrows', (el) => {
 
 /* Details panel with Seller Central links */
 const SC='https://sellercentral.amazon.in';
-const STATUS={WORKING:'Not shipped yet',READY_TO_SHIP:'Ready to ship',SHIPPED:'Shipped',IN_TRANSIT:'On the way',DELIVERED:'Delivered',CHECKED_IN:'Checked in',RECEIVING:'Being received'};
 const canOpen=(e,product,city)=>{e.dataset.open=product;if(city)e.dataset.city=city;e.tabIndex=0;if(e.tagName==='TD')e.setAttribute('role','button');
   e.setAttribute('aria-label',[product,city,e.tagName==='TD'?e.textContent:'','open details'].filter(Boolean).join(', '));};
+const shipUrl=(id,tab)=>SC+'/fba/inbound-shipment/summary/'+encodeURIComponent(id)+'/'+tab;
 function openable(){
   document.querySelectorAll('.fs-m td[data-where]').forEach((e)=>{const w=new URLSearchParams(e.dataset.where.replace(/\+/g,'%2B'));canOpen(e,w.get('product'),w.get('city'));});
   document.querySelectorAll('#plan tr[data-key]').forEach((e)=>{const [c,p]=e.dataset.key.split(',').map(decodeURIComponent);canOpen(e,p,c);});
+  document.querySelectorAll('#shipments [data-ship]').forEach((e)=>{if(e.firstElementChild)return;e.replaceChildren(link('pt-id',shipUrl(e.dataset.ship,'tracking'),e.dataset.ship));});
   document.querySelectorAll('#supply tr[data-key]').forEach((e)=>canOpen(e,decodeURIComponent(e.dataset.key)));
 }
 const panel=document.querySelector('.pt-d');
@@ -490,15 +602,15 @@ function show(product,city){
   const box=make('div','pt-in'),top=make('div','pt-top'),h=make('h2','',product+(city?', '+city:', all of India')),x=make('button','pt-x','×');
   h.id='pt-title';x.type='button';x.setAttribute('aria-label','Close');x.onclick=()=>panel.close();top.append(h,x);
   const stock=city?r.sellable:r.stock_now,left=city?r.days_left:r.pace>0?Math.floor(stock/r.pace):null,stats=make('div','pt-s');
-  [[num(stock),'in stock'],[rate(r.pace),'sold per day'],[left===null?'–':stock===0?'Out':num(left),'days left'],[num(r.on_the_way),'on the way']]
+  [[num(stock),'in stock'],[rate(r.pace),'sold per day'],[left===null?'–':stock===0?'Out':num(left),'days left'],[num(r.on_the_way),'on the way'],...(r.planned?[[num(r.planned),'not picked up']]:[])]
     .forEach(([v,l])=>{const d=make('div');d.append(make('b','',v),make('span','',l));stats.append(d);});
   box.append(top,stats);
-  const order=['RECEIVING','CHECKED_IN','DELIVERED','IN_TRANSIT','SHIPPED','READY_TO_SHIP','WORKING'];
-  const ships=DATA.shipments.filter(here).sort((a,b)=>order.indexOf(a.status)-order.indexOf(b.status)||d3.ascending(a.city,b.city)||d3.ascending(a.id,b.id));
+  const order=['cancelled','waiting','unconfirmed','created','transit','receiving'];
+  const ships=DATA.shipments.filter(here).sort((a,b)=>order.indexOf(a.grp)-order.indexOf(b.grp)||d3.ascending(a.city,b.city)||d3.ascending(a.id,b.id));
   const list=make('ul','pt-l');
-  ships.forEach((s)=>{const li=make('li'),a=link('',SC+'/fba/inbound-shipment/summary/'+encodeURIComponent(s.id)+'/contents'),l=make('span'),q=make('span','q');
-    const all=s.status==='RECEIVING'&&s.received>=s.shipped;
-    l.append(make('span','id',s.id),make('small','',(all?'All received':STATUS[s.status]||s.status)+', '+(city?'':s.city+' ')+s.center));
+  ships.forEach((s)=>{const li=make('li'),a=link('',shipUrl(s.id,s.grp==='receiving'||s.grp==='created'?'contents':'tracking')),l=make('span'),q=make('span','q');
+    const [now,since]=stage(s);
+    l.append(make('span','id',s.id),make('small',s.grp==='cancelled'?'fs-bad':'',now+(since?(s.grp==='transit'?', ':' ')+since:'')),make('small','',(city?'':s.city+' ')+s.center));
     q.append(document.createTextNode(s.received?num(s.received)+' of '+num(s.shipped):num(s.shipped)),make('small','',s.received?'received':'units'));
     a.append(l,q);li.append(a);list.append(li);});
   box.append(section('Open shipments',ships.length?make('p','pt-n','Tap one to open it on Seller Central.'):make('p','pt-n','None right now.'),...(ships.length?[list]:[])));
@@ -513,7 +625,7 @@ function show(product,city){
   const code=DATA.codes[product];
   if(code){
     const s=section('Check on Seller Central',link('pt-go',SC+'/amazonsell/manage-products?view=all&pageSize=25&term='+encodeURIComponent(code.asin)+'&pageIndex=0','Open this product'),
-      make('p','pt-n','Shows the total for all of India. Its Inbound figure leaves out shipments already being received.'),
+      make('p','pt-n','Shows the total for all of India. Its Inbound figure includes shipments not picked up yet, and leaves out those being received.'),
       link('pt-go two',SC+'/reportcentral/LEDGER_REPORT/0','Open the warehouse report'));
     const copy=make('button','pt-copy','Copy '+code.sku),p=make('p','pt-n','Paste this code under Merchant SKU to see stock warehouse by warehouse. ');
     copy.type='button';copy.onclick=async()=>{try{await navigator.clipboard.writeText(code.sku);copy.textContent='Copied';}catch{copy.textContent='Could not copy: '+code.sku;}setTimeout(()=>{copy.textContent='Copy '+code.sku;},2000);};
