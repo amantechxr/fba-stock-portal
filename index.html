@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline';img-src data:;connect-src https://bigifxtqvwehhigfpdvu.supabase.co;base-uri 'none';form-action 'none'">
+<meta name="theme-color" content="#faf9f5">
+<title>FBA stock by city: India</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f1e1c'/%3E%3Cpath d='M8 23v-6m8 6V9m8 14v-9' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--color-fg:#1f1e1c;--color-fg-muted:#66645d;--color-bg:#faf9f5;--color-panel:#fff;--color-border-line:#e3e0d6;--color-warn:#c98a10;--color-bad:#b3382c;--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-anthropic-serif:Georgia,"Noto Serif",serif;--cds-font-size-caption:12.5px;--cds-font-size-body:14.5px;--cds-font-size-heading:17px;--cds-font-size-title:26px;--cds-font-weight-medium:600;--cds-radius:10px;--cds-chart-axis:#d5d2c8;--cds-surface-popover:#fff;--cds-border:#ddd;--cds-shadow-popover:0 4px 14px #0002}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);padding:20px max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.dash-skeleton{opacity:.4}
+.dash-select{appearance:none;-webkit-appearance:none;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23808080' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6L8 10L12 6'/%3E%3C/svg%3E") no-repeat right .5em center;color:var(--color-fg);font:inherit;font-size:16px;text-overflow:ellipsis;padding:.4em 2em .4em .7em}
+.dash-select:focus-visible{outline:2px solid var(--color-fg);outline-offset:1px}
+.pt-bad{max-width:1180px;margin:0 auto 16px;padding:12px 14px;border:1px solid var(--color-bad);border-radius:var(--cds-radius);background:var(--color-panel);font-size:14px;line-height:1.5}
+.pt-bad button{font:inherit;margin-left:8px;border:1px solid var(--color-border-line);border-radius:8px;background:none;color:inherit;padding:4px 10px;cursor:pointer}
+[data-open]{cursor:pointer}
+[data-open]:focus-visible{outline:2px solid var(--color-fg);outline-offset:-2px}
+@media (hover:hover){tr[data-open]:hover td{background:color-mix(in srgb,var(--color-fg) 4%,transparent)}.fs-m td[data-open]:hover{box-shadow:inset 0 0 0 1.5px var(--color-fg)}}
+@media (hover:none){.fs-m .fs-tip,.fs-matrix .fs-tip{display:none}}
+.pt-d{border:0;padding:0;background:var(--color-bg);color:var(--color-fg);width:min(520px,100%);max-width:100%;max-height:88dvh;border-radius:14px;box-shadow:0 12px 40px #0004;font-size:14.5px;overscroll-behavior:contain;overflow-x:hidden}
+.pt-d::backdrop{background:#0006}
+.pt-in{padding:18px 18px calc(20px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.pt-top{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.pt-top h2{font-family:var(--font-anthropic-serif);font-weight:400;font-size:22px;line-height:1.25;margin:0}
+.pt-x{flex:none;width:40px;height:40px;margin:-6px -8px 0 0;border:0;background:none;color:inherit;font-size:24px;line-height:1;cursor:pointer;border-radius:8px}
+.pt-x:focus-visible,.pt-d a:focus-visible,.pt-copy:focus-visible{outline:2px solid var(--color-fg);outline-offset:1px}
+.pt-s{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px}
+.pt-s b{display:block;font-weight:400;font-size:19px;font-variant-numeric:tabular-nums}
+.pt-s span,.pt-n{color:var(--color-fg-muted);font-size:12.5px;line-height:1.5}
+.pt-n{margin:0}
+.pt-sec{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.pt-sec h3{font-size:14.5px;font-weight:600;margin:0}
+.pt-l{list-style:none;margin:0;padding:0;border-top:1px solid var(--color-border-line)}
+.pt-l li{border-bottom:1px solid var(--color-border-line)}
+.pt-l a,.pt-l .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;color:inherit;text-decoration:none}
+.pt-l a:hover .id{text-decoration-thickness:2px}
+.pt-l .id{text-decoration:underline;text-underline-offset:3px;font-variant-numeric:tabular-nums}
+.pt-l small{display:block;color:var(--color-fg-muted);font-size:12.5px;margin-top:2px}
+.pt-l .q{flex:none;text-align:right;font-variant-numeric:tabular-nums}
+.pt-go{display:block;text-align:center;text-decoration:none;background:var(--color-fg);color:var(--color-bg);border-radius:var(--cds-radius);padding:12px 14px}
+.pt-go.two{background:none;color:var(--color-fg);border:1px solid var(--color-fg)}
+.pt-copy{font:inherit;font-size:12.5px;border:1px solid var(--color-border-line);border-radius:8px;background:var(--color-panel);color:var(--color-fg);padding:5px 10px;cursor:pointer}
+@media (max-width:560px){.pt-d{margin:auto 0 0;width:100%;border-radius:16px 16px 0 0}}
+
+.fs{container-type:inline-size;font-family:var(--font-anthropic-sans);color:var(--color-fg);display:grid;grid-template-columns:minmax(0,1fr);gap:28px;font-size:var(--cds-font-size-body);max-width:1180px;margin:0 auto}
+.fs-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 6px}
+.fs-lead{margin:0;line-height:1.5;max-width:70ch}
+.fs-lead b{font-weight:var(--cds-font-weight-medium)}
+.fs-sub{margin:4px 0 0;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.fs-h{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.fs-sec{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
+.fs-filters{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
+.fs-filters label{display:grid;gap:4px;min-width:0;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.fs-filters select{min-width:150px;max-width:100%}
+.fs-clear{font:inherit;font-size:var(--cds-font-size-caption);background:none;border:0;color:var(--color-fg);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 2px}
+.fs-clear:focus-visible{outline:2px solid var(--color-fg);outline-offset:1px}
+.fs-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fs-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:14px 16px;min-width:0}
+.fs-kl{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.fs-kv{font-family:var(--font-anthropic-serif);font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums;margin-top:2px}
+.fs-kn{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin-top:2px}
+.fs-cities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative}
+.fs-cities.dash-skeleton{min-height:180px}
+.fs-cn{font-weight:var(--cds-font-weight-medium);margin-bottom:8px}
+.fs-cs{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px}
+.fs-cv{font-size:var(--cds-font-size-heading);font-variant-numeric:tabular-nums}
+.fs-cl{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.fs-svg{display:block;width:100%;margin-top:10px}
+.fs-tip{position:absolute;z-index:5;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:8px 10px;font-size:var(--cds-font-size-caption);line-height:1.5;max-width:210px;width:max-content}
+.fs-tip b{font-weight:var(--cds-font-weight-medium)}
+.fs-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between}
+.fs-seg{display:inline-flex;border:1px solid var(--color-border-line);border-radius:8px;overflow:hidden}
+.fs-seg button{font:inherit;font-size:var(--cds-font-size-caption);background:none;color:var(--color-fg-muted);border:0;padding:7px 12px;cursor:pointer}
+.fs-seg button+button{border-left:1px solid var(--color-border-line)}
+.fs-seg button[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg)}
+.fs-seg button:focus-visible{outline:2px solid var(--color-fg);outline-offset:-3px}
+.fs-ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.fs-ctl label{display:inline-flex;gap:8px;align-items:center;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.fs-matrix{position:relative;min-height:60px}
+.fs-matrix.dash-skeleton{min-height:320px}
+.fs-m{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed;font-variant-numeric:tabular-nums}
+.fs-m th{font-weight:400;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);text-align:center;padding:4px 0}
+.fs-m thead th:first-child{width:21%}
+.fs-m tbody th{text-align:left;color:var(--color-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--cds-font-size-body)}
+.fs-m td{text-align:center;height:34px;border-radius:5px;padding:0;background:color-mix(in srgb,var(--color-fg) 4%,transparent)}
+.fs-m td.is-none{background:none;color:var(--color-fg-muted)}
+.fs-m td.is-idle{color:var(--color-fg-muted)}
+.s-soon{background:color-mix(in srgb,var(--color-warn) 24%,transparent)!important}
+.s-urgent{background:color-mix(in srgb,var(--color-bad) 26%,transparent)!important}
+.s-out{background:var(--color-bad)!important;color:var(--color-bg)!important}
+.fs-leg{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.fs-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:color-mix(in srgb,var(--color-fg) 6%,transparent)}
+.fs-t{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.fs-t th{font-weight:400;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);text-align:right;padding:6px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:bottom}
+.fs-t td{text-align:right;padding:8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.fs-t .l{text-align:left}
+.fs-t th:first-child{width:20%}
+#plan .fs-t th:nth-child(2){width:13%}
+.fs-t th:first-child,.fs-t td:first-child{padding-left:0}
+.fs-t th:last-child,.fs-t td:last-child{padding-right:0}
+.fs-t td.go{font-weight:var(--cds-font-weight-medium)}
+.fs-pill{display:inline-block;min-width:38px;text-align:center;border-radius:5px;padding:2px 6px}
+.fs-msg{color:var(--color-fg-muted);text-align:left!important;white-space:normal!important}
+.fs-note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0;line-height:1.5;max-width:80ch}
+.fs-d summary{cursor:pointer;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.fs-d ul{margin:8px 0 0;padding-left:18px;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.6;max-width:80ch}
+@container (max-width:640px){
+.fs-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fs-filters select{width:100%;min-width:0}
+.fs-clear{justify-self:start}
+.fs-kpis,.fs-cities{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fs-card{padding:12px}
+.fs-kv{font-size:24px}
+.fs-cs{grid-template-columns:1fr 1fr}
+.fs-m{border-spacing:2px}
+.fs-m thead th:first-child{width:38%}
+.fs-m thead th:not(:first-child){height:76px;padding:0 0 4px;vertical-align:bottom}
+.fs-ch{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);line-height:1.2}
+.fs-m tbody th,.fs-m td{font-size:12px}
+.fs-wide{display:none}
+.fs-t{font-size:12px}
+.fs-t td,.fs-t th{padding-left:3px;padding-right:3px}
+.fs-t th{font-size:11px;line-height:1.3}
+.fs-t td:first-child{white-space:normal;line-height:1.3}
+.fs-t th:first-child{width:26%}
+#plan .fs-t th:nth-child(2){width:23%}
+.fs-pill{min-width:0;width:100%;box-sizing:border-box;padding:2px 0}
+}
+</style>
+</head>
+<body>
+<p class="pt-bad" role="status" hidden><span></span><button type="button">Try again</button></p>
+<main>
+<div class="fs">
+<header>
+<h1 class="fs-title" id="top">FBA stock by city: India</h1>
+<p class="fs-lead" data-lead="urgent" hidden><b data-draw="n-urgent" data-source="summary" data-row="0" data-field="urgent">—</b> product and city pairs are out or have under 7 days of stock. Most pressing: <b data-draw="top-product" data-source="summary" data-row="0" data-field="top_product">—</b> in <span data-draw="top-city" data-source="summary" data-row="0" data-field="top_city">—</span>, selling <span data-draw="top-pace" data-source="summary" data-row="0" data-field="top_pace">—</span> a day with <span data-draw="top-stock" data-source="summary" data-row="0" data-field="top_stock">—</span> left and <span data-draw="top-coming" data-source="summary" data-row="0" data-field="top_coming">—</span> on the way.</p>
+<p class="fs-lead" data-lead="calm" hidden>Nothing shown here is out or under 7 days of stock.</p>
+<p class="fs-sub">Sales are up to <span data-draw="asof" data-source="summary" data-row="0" data-field="as_of">—</span>, because Amazon reports them a day or two late. Stock is the count from the end of that day plus units each city has received since, checked <span data-draw="received" data-source="summary" data-row="0" data-field="received_to">—</span>.</p>
+<p class="fs-sub pt-hint">Tap a number in the grid, or a row in the tables, to see its shipments and check it on Seller Central.</p>
+</header>
+
+<div class="fs-filters" id="filters" role="group" aria-label="Filters">
+<label><span>Brand</span><select class="dash-select" data-draw="f-brand" aria-label="Brand"></select></label>
+<label><span>City</span><select class="dash-select" data-draw="f-city" aria-label="City"></select></label>
+<label><span>Product</span><select class="dash-select" data-draw="f-product" aria-label="Product"></select></label>
+<label><span>Stock level</span><select class="dash-select" data-ctl="level" aria-label="Stock level"><option value="">Any stock level</option><option value="out">Out of stock</option><option value="low">Out or under 7 days</option><option value="soon">Out or under 15 days</option><option value="slow">Slow: over 90 days, or no sales</option></select></label>
+<button type="button" class="fs-clear" data-clear hidden>Clear filters</button>
+</div>
+
+<section class="fs-kpis" id="totals" aria-label="Totals">
+<div class="fs-card" id="kpi-stock" data-embeddable><div class="fs-kl">Ready to sell</div><div class="fs-kv dash-skeleton" data-draw="k-stock" data-source="summary" data-row="0" data-field="stock">—</div><div class="fs-kn">units at Amazon</div></div>
+<div class="fs-card" id="kpi-pace" data-embeddable><div class="fs-kl">Sold per day</div><div class="fs-kv dash-skeleton" data-draw="k-pace" data-source="summary" data-row="0" data-field="per_day">—</div><div class="fs-kn">last 7 days</div></div>
+<div class="fs-card" id="kpi-out" data-embeddable><div class="fs-kl">Out of stock</div><div class="fs-kv dash-skeleton" data-draw="k-out" data-source="summary" data-row="0" data-field="out">—</div><div class="fs-kn">product and city pairs</div></div>
+<div class="fs-card" id="kpi-coming" data-embeddable><div class="fs-kl">On the way to Amazon</div><div class="fs-kv dash-skeleton" data-draw="k-coming" data-source="summary" data-row="0" data-field="coming">—</div><div class="fs-kn">units</div></div>
+</section>
+
+<section class="fs-sec" id="cities">
+<h2 class="fs-h">Cities</h2>
+<div class="fs-cities dash-skeleton" id="city-cards" data-embeddable data-draw="cities"></div>
+<p class="fs-note">Bars are units sold each day over the last 30 days, all on the same scale. They follow the filters.</p>
+</section>
+
+<section class="fs-sec" id="grid">
+<div class="fs-bar"><h2 class="fs-h">Product by city</h2>
+<div class="fs-seg" role="group" aria-label="What the grid shows"><button type="button" data-metric="days_left">Days left</button><button type="button" data-metric="sellable">Stock</button><button type="button" data-metric="pace">Sold per day</button><button type="button" data-metric="on_the_way">On the way</button></div></div>
+<div class="fs-matrix dash-skeleton" id="stock-grid" data-embeddable data-draw="matrix"></div>
+<div class="fs-leg"><span><i class="s-out"></i>Out</span><span><i class="s-urgent"></i>Under 7 days left</span><span><i class="s-soon"></i>7 to 14 days</span><span><i></i>15 days or more, or no recent sales</span></div>
+</section>
+
+<section class="fs-sec" id="plan">
+<h2 class="fs-h">What each city needs</h2>
+<div class="fs-ctl">
+<label>Stock for <select class="dash-select" data-ctl="cover"><option value="15">15 days</option><option value="30">30 days</option><option value="45">45 days</option><option value="60">60 days</option></select></label>
+<label>Show <select class="dash-select" data-ctl="show"><option value="need">Needs stock</option><option value="all">Everything</option></select></label>
+</div>
+<table class="fs-t" data-source="plan" data-row-key="city,product">
+<thead><tr><th class="l" data-field="product">Product</th><th class="l" data-field="city">City</th><th data-field="sellable">Stock</th><th class="fs-wide" data-field="pace">Sold per day</th><th data-field="days_left">Days left</th><th class="fs-wide" data-field="runs_out">Runs out</th><th data-field="on_the_way">On the way</th><th data-field="send">Send</th><th class="fs-wide" data-field="planned">Not shipped yet</th></tr></thead>
+<tbody data-draw="planrows"></tbody>
+</table>
+<p class="fs-note">Send is what the city still needs after its stock and the units on the way.<span class="fs-wide"> Not shipped yet shows shipments already made for that city that have not left, so they count towards Send.</span></p>
+</section>
+
+<section class="fs-sec" id="supply">
+<h2 class="fs-h">Is enough already on the way?</h2>
+<p class="fs-lead" data-supply="enough" hidden>Yes. Every product shown has enough for the days picked above, counting units on the way and not shipped yet. Any gaps are in how the stock is spread across cities.</p>
+<p class="fs-lead" data-supply="short" hidden>Not for every product. The ones at the top need more stock than is planned.</p>
+<p class="fs-note">Always all of India together, even with a city picked.</p>
+<table class="fs-t" data-source="supply" data-row-key="product">
+<thead><tr><th class="l" data-field="product">Product</th><th class="fs-wide" data-field="pace">Sold per day</th><th data-field="need">Needed</th><th data-field="stock_now">In stock now</th><th data-field="on_the_way">On the way</th><th data-field="planned">Not shipped yet</th><th data-field="arrange">Still to arrange</th></tr></thead>
+<tbody data-draw="supplyrows"></tbody>
+</table>
+</section>
+
+<details class="fs-d" id="notes"><summary>How the numbers are worked out</summary>
+<ul>
+<li>Sold means units Amazon shipped from that city. When a city runs out, its buyers are served from another city.</li>
+<li>Sold per day uses the last 7 days, counting only days the city had stock. Once a city is down to 5 units or fewer, the higher of the 7-day and 30-day rates is used, because an empty shelf cannot sell.</li>
+<li>Stock is Amazon’s count at the end of the last sales day, plus units received since. Units sold after that day are not taken off yet, so it can read slightly high.</li>
+<li>Send is the daily rate times the days picked, less the city’s stock and the units on the way to it.</li>
+<li>Damaged and other unsellable units are left out.</li>
+<li>Mumbai is Bhiwandi, and Gurugram covers the Delhi area.</li>
+</ul></details>
+</div>
+</main>
+<dialog class="pt-d" aria-labelledby="pt-title"></dialog>
+<script src="d3.js"></script>
+<script>
+
+const FEED='https://bigifxtqvwehhigfpdvu.supabase.co/functions/v1/fba-portal-data';
+const START={cover:30,brand:'',city:'',product:'',level:'',show:'need',metric:'days_left'};
+const P={...START}; const fromLink=()=>{Object.assign(P,START);for(const [k,v] of new URLSearchParams(location.hash.slice(1)))if(k in START)P[k]=k==='cover'?Number(v)||30:v;};fromLink();
+addEventListener('hashchange',()=>{fromLink();redraw();});
+let DATA=null,FAILED=false,memo={};
+const C={},D=[],O=[];
+const run=(id)=>{
+  if(memo[id]) return memo[id];
+  if(!DATA) return {status:FAILED?'error':'loading',data:[]};
+  if(!C[id]) return {status:'ok',data:DATA[id]};
+  return memo[id]={status:'ok',data:C[id].fn(...C[id].inputs.map((x)=>run(x).data))};
+};
+const redraw=()=>{memo={};O.forEach((f)=>f());D.forEach(([n,f])=>document.querySelectorAll('[data-draw="'+n+'"]').forEach(f));openable();};
+const dash={calc:(i,o)=>{C[i]=o;},data:run,draw:(n,f)=>D.push([n,f]),onData:(f)=>O.push(f),params:()=>P,colors:['#3b6fd4'],
+  setParams(o){Object.assign(P,o);const q=new URLSearchParams();for(const k in P)if(String(P[k])!==String(START[k]))q.set(k,P[k]);
+    history.replaceState(null,'',q.size?'#'+q:location.pathname+location.search);redraw();}};
+dash.calc('view', {
+  title: 'City stock with the filters applied', description: 'The city stock rows that match the brand, city, product and stock level picked',
+  inputs: ['stock'],
+  fn: (stock) => {
+    const {brand, city, product, level} = dash.params();
+    const fits = (r) => !level ? true : level === 'out' ? r.sellable === 0 && r.pace > 0
+      : level === 'low' ? r.days_left !== null && r.days_left < 7
+      : level === 'soon' ? r.days_left !== null && r.days_left < 15
+      : r.sellable > 0 && (r.days_left === null || r.days_left > 90);
+    return stock.filter((r) => (!brand || r.brand === brand) && (!city || r.city === city) && (!product || r.product === product) && fits(r));
+  }
+});
+dash.calc('items', {
+  title: 'All India stock with the filters applied', description: 'Products that match the brand and product picked and, with a city or stock level picked, that appear there',
+  inputs: ['products', 'view'],
+  fn: (products, view) => {
+    const {brand, city, product, level} = dash.params();
+    const seen = new Set(view.map((r) => r.product));
+    return products.filter((r) => (!brand || r.brand === brand) && (!product || r.product === product) && (!(city || level) || seen.has(r.product)));
+  }
+});
+dash.calc('sold', {
+  title: 'Units sold each day by city', description: 'Adds up the products shown for each city and day',
+  inputs: ['daily', 'view'],
+  fn: (daily, view) => {
+    const shown = new Set(view.map((r) => r.city + '|' + r.product)), by = new Map();
+    const first = daily.length ? Date.parse(daily[0].first_day + 'T00:00:00Z') : 0;
+    for (const r of view) by.set(r.city, new Array(30).fill(0));
+    for (const r of daily) if (shown.has(r.city + '|' + r.product)) String(r.units).split(',').forEach((u, i) => { by.get(r.city)[i] += Number(u); });
+    return [...by].flatMap(([city, units]) => units.map((u, i) => ({city, day: new Date(first + i * 864e5).toISOString().slice(0, 10), units: u})));
+  }
+});
+
+dash.calc('summary', {
+  title: 'Totals and the most pressing line', description: 'Adds up the city stock and the units on the way',
+  inputs: ['view', 'stock'],
+  fn: (stock, everything) => {
+    const add = (rows, f) => rows.reduce((a, r) => a + Number(r[f] || 0), 0);
+    const urgent = stock.filter((r) => r.days_left !== null && r.days_left < 7);
+    const top = urgent.slice().sort((a, b) => a.days_left - b.days_left || b.pace - a.pace)[0] || {};
+    return [{
+      as_of: everything.length ? everything[0].as_of : null, pairs: stock.length, stock: add(stock, 'sellable'),
+      per_day: Math.round(add(stock, 'shipped_7d') / 7), urgent: urgent.length,
+      out: stock.filter((r) => r.sellable === 0 && r.pace > 0).length, coming: add(stock, 'on_the_way'),
+      top_product: top.product ?? null, top_city: top.city ?? null, top_pace: top.pace ?? null, top_stock: top.sellable ?? null, top_coming: top.on_the_way ?? null, received_to: everything.length ? everything[0].received_to : null
+    }];
+  }
+});
+dash.calc('cities', {
+  title: 'City totals', description: 'Adds up the products in each city',
+  inputs: ['view'],
+  fn: (stock) => {
+    const by = new Map();
+    for (const r of stock) {
+      const c = by.get(r.city) || {city: r.city, stock: 0, week: 0, low: 0, coming: 0};
+      c.stock += r.sellable; c.week += r.shipped_7d; c.coming += r.on_the_way;
+      if (r.days_left !== null && r.days_left < 7) c.low += 1;
+      by.set(r.city, c);
+    }
+    return [...by.values()].map((c) => ({city: c.city, stock: c.stock, per_day: Math.round(c.week / 7), low: c.low, coming: c.coming, week: c.week}))
+      .sort((a, b) => b.week - a.week);
+  }
+});
+dash.calc('plan', {
+  title: 'What each city needs', description: 'Daily rate times the days picked, less the stock in that city and the units on the way to it',
+  inputs: ['view'],
+  fn: (stock) => {
+    const cover = Number(dash.params().cover) || 30;
+    return stock.map((r) => ({
+      product: r.product, city: r.city, sellable: r.sellable, pace: r.pace, days_left: r.days_left, runs_out: r.runs_out,
+      on_the_way: r.on_the_way, planned: r.planned, send: Math.max(0, Math.ceil(r.pace * cover - r.sellable - r.on_the_way))
+    })).sort((a, b) => (a.days_left ?? 1e9) - (b.days_left ?? 1e9) || b.pace - a.pace);
+  }
+});
+dash.calc('supply', {
+  title: 'Needed against stock and units on the way', description: 'All India: daily rate times the days picked, less stock, units on the way and units not shipped yet',
+  inputs: ['items'],
+  fn: (products) => {
+    const cover = Number(dash.params().cover) || 30;
+    return products.map((r) => {
+      const need = Math.ceil(r.pace * cover);
+      return {product: r.product, pace: r.pace, need, stock_now: r.stock_now, on_the_way: r.on_the_way, planned: r.planned,
+        arrange: Math.max(0, need - r.stock_now - r.on_the_way - r.planned)};
+    }).sort((a, b) => b.arrange - a.arrange || b.pace - a.pace);
+  }
+});
+
+const num = d3.format(',');
+const rate = (v) => v >= 10 ? d3.format('.0f')(v) : d3.format('.1f')(v);
+const day = (s) => s ? d3.utcFormat('%-d %b')(new Date(s + 'T00:00:00Z')) : '—';
+const until = (r) => r.days_left > 180 ? d3.utcFormat('%b %Y')(new Date(r.runs_out + 'T00:00:00Z')) : day(r.runs_out);
+const enc = (s) => String(s).replace(/[%&=]/g, encodeURIComponent);
+const state = (r) => r.days_left === null ? 'idle' : r.sellable === 0 ? 'out' : r.days_left < 7 ? 'urgent' : r.days_left < 15 ? 'soon' : 'ok';
+const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const mark = (e, source, field, where) => { e.dataset.source = source; e.dataset.field = field; e.dataset.where = where; return e; };
+function ready(el, ids, cols) {
+  const s = ids.map((id) => dash.data(id).status);
+  el.classList.toggle('dash-skeleton', !cols && s.includes('loading') && !s.includes('error'));
+  if (s.every((x) => x === 'ok')) return true;
+  const msg = s.includes('error') ? 'This part did not load.' : s.includes('loading') ? '' : '—';
+  if (cols) { const tr = make('tr'), td = make('td', 'fs-msg', msg || 'Loading'); td.colSpan = cols; tr.append(td); el.replaceChildren(tr); }
+  else el.replaceChildren(...(msg ? [make('p', 'fs-note', msg)] : []));
+  return false;
+}
+
+const one = (name, field, fmt) => dash.draw(name, (el) => {
+  const g = dash.data('summary'); const v = g.status === 'ok' ? g.data[0][field] : null;
+  el.classList.toggle('dash-skeleton', g.status === 'loading' && el.classList.contains('fs-kv'));
+  el.textContent = v === null || v === undefined ? '—' : fmt(v);
+});
+one('k-stock', 'stock', num); one('k-pace', 'per_day', num); one('k-out', 'out', num); one('k-coming', 'coming', num);
+one('n-urgent', 'urgent', num); one('top-product', 'top_product', String); one('top-city', 'top_city', String);
+one('top-pace', 'top_pace', rate); one('top-stock', 'top_stock', num); one('top-coming', 'top_coming', num); one('received', 'received_to', (s) => d3.utcFormat('%-d %b, %-I:%M %p')(new Date(s.replace(' ', 'T') + 'Z')).replace('AM', 'am').replace('PM', 'pm')); one('asof', 'as_of', day);
+
+const picks = () => dash.params();
+dash.onData(() => {
+  const g = dash.data('summary'); const n = g.status === 'ok' && g.data[0].pairs ? g.data[0].urgent : null;
+  document.querySelectorAll('[data-lead]').forEach((p) => { p.hidden = n === null || (p.dataset.lead === 'urgent') !== (n > 0); });
+  const q = dash.data('supply'), short = q.status === 'ok' && q.data.length ? q.data.some((r) => r.arrange > 0) : null;
+  document.querySelectorAll('[data-supply]').forEach((e) => { e.hidden = short === null || (e.dataset.supply === 'short') !== short; });
+  const p = picks();
+  document.querySelectorAll('[data-ctl]').forEach((s) => { s.value = String(p[s.dataset.ctl] ?? ''); });
+  document.querySelectorAll('[data-clear]').forEach((b) => { b.hidden = !(p.brand || p.city || p.product || p.level); });
+  document.querySelectorAll('[data-metric]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.metric === (p.metric || 'days_left'))));
+});
+document.querySelectorAll('[data-ctl]').forEach((s) => s.addEventListener('change', () => dash.setParams({[s.dataset.ctl]: s.dataset.ctl === 'cover' ? Number(s.value) : s.value})));
+document.querySelectorAll('[data-metric]').forEach((b) => b.addEventListener('click', () => dash.setParams({metric: b.dataset.metric})));
+
+document.querySelectorAll('[data-clear]').forEach((b) => b.addEventListener('click', () => dash.setParams({brand: '', city: '', product: '', level: ''})));
+const NONE = 'Nothing matches these filters.';
+const rowsOf = (id) => { const g = dash.data(id); return g.status === 'ok' ? g.data : []; };
+const uniq = (list) => [...new Set(list)].sort(d3.ascending);
+const picker = (name, key, all, list, change) => dash.draw(name, (sel) => {
+  const now = picks()[key] || '', opts = list();
+  if (now && !opts.includes(now)) opts.unshift(now);
+  sel.replaceChildren(new Option(all, ''), ...opts.map((o) => new Option(o)));
+  sel.value = now; sel.onchange = () => dash.setParams(change ? change(sel.value) : {[key]: sel.value});
+});
+picker('f-brand', 'brand', 'All brands', () => uniq(rowsOf('products').map((r) => r.brand)), (brand) => {
+  const now = picks().product, r = rowsOf('products').find((x) => x.product === now);
+  return {brand, product: !brand || (r && r.brand === brand) ? now || '' : ''};
+});
+picker('f-city', 'city', 'All cities', () => uniq(rowsOf('stock').map((r) => r.city)));
+picker('f-product', 'product', 'All products', () => uniq(rowsOf('products').filter((r) => !picks().brand || r.brand === picks().brand).map((r) => r.product)));
+
+function tipFor(box) {
+  const tip = make('div', 'fs-tip'); tip.hidden = true; box.append(tip);
+  return {
+    show(target, head, lines) {
+      tip.replaceChildren(make('b', '', head), ...lines.map((l) => make('div', '', l))); tip.hidden = false;
+      const b = box.getBoundingClientRect(), t = target.getBoundingClientRect();
+      const x = Math.min(Math.max(0, t.left - b.left + t.width / 2 - tip.offsetWidth / 2), b.width - tip.offsetWidth);
+      const above = t.top - b.top - tip.offsetHeight - 6;
+      tip.style.left = x + 'px'; tip.style.top = (above >= 0 ? above : t.bottom - b.top + 6) + 'px';
+    },
+    hide() { tip.hidden = true; }
+  };
+}
+
+dash.draw('cities', (el) => {
+  if (!ready(el, ['cities', 'sold'])) return;
+  const cities = dash.data('cities').data, daily = dash.data('sold').data;
+  if (!cities.length) { el.replaceChildren(make('p', 'fs-note', NONE)); return; }
+  const top = d3.max(daily, (r) => r.units) || 1;
+  el.replaceChildren();
+  const cards = cities.map((c) => {
+    const card = make('div', 'fs-card'), w = 'city=' + enc(c.city), stats = make('div', 'fs-cs');
+    card.append(make('div', 'fs-cn', c.city));
+    [['stock', 'in stock'], ['per_day', 'sold per day'], ['low', 'out or low'], ['coming', 'on the way']].forEach(([f, label]) => {
+      const s = make('div'); s.append(mark(make('div', 'fs-cv', num(c[f])), 'cities', f, w), make('div', 'fs-cl', label)); stats.append(s);
+    });
+    card.append(stats); el.append(card);
+    return {card, c};
+  });
+  const tip = tipFor(el);
+  cards.forEach(({card, c}) => {
+    const rows = daily.filter((r) => r.city === c.city), W = Math.max(80, card.clientWidth - 24), H = 56;
+    const x = d3.scaleBand(rows.map((r) => r.day), [0, W]).paddingInner(0.25), y = d3.scaleLinear([0, top], [0, H - 2]);
+    const svg = d3.select(card).append('svg').attr('class', 'fs-svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('data-source', 'sold').attr('aria-label', `Units sold each day from ${c.city}, last 30 days`);
+    svg.append('line').attr('x2', W).attr('y1', H - 0.5).attr('y2', H - 0.5).style('stroke', 'var(--cds-chart-axis)');
+    svg.selectAll('.b').data(rows).join('rect').attr('x', (r) => x(r.day)).attr('width', x.bandwidth()).attr('rx', 1.5)
+      .attr('y', (r) => H - 1 - y(r.units)).attr('height', (r) => y(r.units)).style('fill', dash.colors[0]);
+    svg.selectAll('.h').data(rows).join('rect').attr('x', (r) => x(r.day) - 1).attr('width', x.step()).attr('height', H).style('fill', 'transparent')
+      .on('pointerenter', (e, r) => tip.show(e.currentTarget, day(r.day), [num(r.units) + ' sold from ' + c.city])).on('pointerleave', tip.hide);
+  });
+});
+
+dash.draw('matrix', (el) => {
+  if (!ready(el, ['view', 'cities'])) return;
+  if (!dash.data('view').data.length) { el.replaceChildren(make('p', 'fs-note', NONE)); return; }
+  const rows = dash.data('view').data, cities = dash.data('cities').data.map((c) => c.city), metric = picks().metric || 'days_left';
+  const total = d3.rollup(rows, (v) => d3.sum(v, (r) => r.shipped_7d) * 1000 + d3.sum(v, (r) => r.shipped_30d), (r) => r.product);
+  const products = [...total].sort((a, b) => b[1] - a[1]).map((d) => d[0]);
+  const at = new Map(rows.map((r) => [r.product + '|' + r.city, r]));
+  const table = make('table', 'fs-m'), hr = make('tr'), body = make('tbody'), head = make('thead');
+  hr.append(make('th')); cities.forEach((c) => { const th = make('th'); th.scope = 'col'; th.append(make('span', 'fs-ch', c)); hr.append(th); });
+  head.append(hr); table.append(head, body); el.replaceChildren(table);
+  const tip = tipFor(el);
+  products.forEach((p) => {
+    const tr = make('tr'), th = make('th', '', p); th.scope = 'row'; tr.append(th);
+    cities.forEach((c) => {
+      const r = at.get(p + '|' + c), td = make('td');
+      if (!r) { td.className = 'is-none'; tr.append(td); return; }
+      const st = state(r); td.className = st === 'idle' ? 'is-idle' : 's-' + st;
+      td.textContent = metric === 'days_left' ? (st === 'out' ? 'Out' : st === 'idle' ? '–' : num(r.days_left)) : metric === 'pace' ? rate(r.pace) : num(r[metric]);
+      mark(td, 'stock', metric, 'city=' + enc(c) + '&product=' + enc(p));
+      td.addEventListener('pointerenter', () => tip.show(td, p + ', ' + c, [
+        num(r.sellable) + ' in stock' + (r.arrived ? ', ' + num(r.arrived) + ' just received' : ''), num(r.on_the_way) + ' on the way', rate(r.pace) + ' sold per day',
+        st === 'out' ? 'Out of stock' : st === 'idle' ? 'No recent sales' : r.days_left === 0 ? 'Less than a day left' : num(r.days_left) + (r.days_left === 1 ? ' day' : ' days') + ' left, until ' + until(r),
+        num(r.shipped_30d) + ' sold in 30 days']));
+      td.addEventListener('pointerleave', tip.hide);
+      tr.append(td);
+    });
+    body.append(tr);
+  });
+});
+
+const cell = (text, cls) => make('td', cls, text);
+dash.draw('planrows', (el) => {
+  if (!ready(el, ['plan'], 9)) return;
+  const p = picks();
+  const rows = dash.data('plan').data.filter((r) => p.show === 'all' || r.send > 0);
+  if (!rows.length) { const tr = make('tr'), td = cell(dash.data('view').data.length ? 'Nothing here needs stock for these days.' : NONE, 'fs-msg'); td.colSpan = 9; tr.append(td); el.replaceChildren(tr); return; }
+  el.replaceChildren(...rows.map((r) => {
+    const tr = make('tr'), st = state(r), d = make('td');
+    tr.dataset.key = [r.city, r.product].map(encodeURIComponent).join(',');
+    d.append(make('span', 'fs-pill s-' + st, st === 'out' ? 'Out' : st === 'idle' ? '–' : num(r.days_left)));
+    tr.append(cell(r.product, 'l'), cell(r.city, 'l'), cell(num(r.sellable)), cell(rate(r.pace), 'fs-wide'), d,
+      cell(r.days_left === 0 ? 'Now' : st === 'idle' ? '–' : until(r), 'fs-wide'), cell(r.on_the_way ? num(r.on_the_way) : '–'), cell(r.send ? num(r.send) : '–', 'go'), cell(r.planned ? num(r.planned) : '–', 'fs-wide'));
+    return tr;
+  }));
+});
+dash.draw('supplyrows', (el) => {
+  if (!ready(el, ['supply'], 7)) return;
+  if (!dash.data('supply').data.length) { const tr = make('tr'), td = cell(NONE, 'fs-msg'); td.colSpan = 7; tr.append(td); el.replaceChildren(tr); return; }
+  el.replaceChildren(...dash.data('supply').data.map((r) => {
+    const tr = make('tr'); tr.dataset.key = encodeURIComponent(r.product);
+    tr.append(cell(r.product, 'l'), cell(rate(r.pace), 'fs-wide'), cell(num(r.need)), cell(num(r.stock_now)), cell(num(r.on_the_way)), cell(num(r.planned)), cell(r.arrange ? num(r.arrange) : '–', 'go'));
+    return tr;
+  }));
+});
+
+/* Details panel with Seller Central links */
+const SC='https://sellercentral.amazon.in';
+const STATUS={WORKING:'Not shipped yet',READY_TO_SHIP:'Ready to ship',SHIPPED:'Shipped',IN_TRANSIT:'On the way',DELIVERED:'Delivered',CHECKED_IN:'Checked in',RECEIVING:'Being received'};
+const canOpen=(e,product,city)=>{e.dataset.open=product;if(city)e.dataset.city=city;e.tabIndex=0;if(e.tagName==='TD')e.setAttribute('role','button');
+  e.setAttribute('aria-label',[product,city,e.tagName==='TD'?e.textContent:'','open details'].filter(Boolean).join(', '));};
+function openable(){
+  document.querySelectorAll('.fs-m td[data-where]').forEach((e)=>{const w=new URLSearchParams(e.dataset.where.replace(/\+/g,'%2B'));canOpen(e,w.get('product'),w.get('city'));});
+  document.querySelectorAll('#plan tr[data-key]').forEach((e)=>{const [c,p]=e.dataset.key.split(',').map(decodeURIComponent);canOpen(e,p,c);});
+  document.querySelectorAll('#supply tr[data-key]').forEach((e)=>canOpen(e,decodeURIComponent(e.dataset.key)));
+}
+const panel=document.querySelector('.pt-d');
+const link=(cls,href,text)=>{const a=make('a',cls,text);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;};
+function section(title,...kids){const s=make('section','pt-sec');s.append(make('h3','',title),...kids);return s;}
+function show(product,city){
+  const here=(r)=>r.product===product&&(!city||r.city===city);
+  const r=city?DATA.stock.find(here):DATA.products.find((x)=>x.product===product); if(!r) return;
+  const box=make('div','pt-in'),top=make('div','pt-top'),h=make('h2','',product+(city?', '+city:', all of India')),x=make('button','pt-x','×');
+  h.id='pt-title';x.type='button';x.setAttribute('aria-label','Close');x.onclick=()=>panel.close();top.append(h,x);
+  const stock=city?r.sellable:r.stock_now,left=city?r.days_left:r.pace>0?Math.floor(stock/r.pace):null,stats=make('div','pt-s');
+  [[num(stock),'in stock'],[rate(r.pace),'sold per day'],[left===null?'–':stock===0?'Out':num(left),'days left'],[num(r.on_the_way),'on the way']]
+    .forEach(([v,l])=>{const d=make('div');d.append(make('b','',v),make('span','',l));stats.append(d);});
+  box.append(top,stats);
+  const order=['RECEIVING','CHECKED_IN','DELIVERED','IN_TRANSIT','SHIPPED','READY_TO_SHIP','WORKING'];
+  const ships=DATA.shipments.filter(here).sort((a,b)=>order.indexOf(a.status)-order.indexOf(b.status)||d3.ascending(a.city,b.city)||d3.ascending(a.id,b.id));
+  const list=make('ul','pt-l');
+  ships.forEach((s)=>{const li=make('li'),a=link('',SC+'/fba/inbound-shipment/summary/'+encodeURIComponent(s.id)+'/contents'),l=make('span'),q=make('span','q');
+    const all=s.status==='RECEIVING'&&s.received>=s.shipped;
+    l.append(make('span','id',s.id),make('small','',(all?'All received':STATUS[s.status]||s.status)+', '+(city?'':s.city+' ')+s.center));
+    q.append(document.createTextNode(s.received?num(s.received)+' of '+num(s.shipped):num(s.shipped)),make('small','',s.received?'received':'units'));
+    a.append(l,q);li.append(a);list.append(li);});
+  box.append(section('Open shipments',ships.length?make('p','pt-n','Tap one to open it on Seller Central.'):make('p','pt-n','None right now.'),...(ships.length?[list]:[])));
+  const centers=DATA.centers.filter(here),asof=day(DATA.stock[0].as_of);
+  if(centers.length||(city&&r.arrived)){
+    const ul=make('ul','pt-l'),row=(a,b)=>{const li=make('li'),d=make('div','r');d.append(make('span','',a),make('span','q',b));li.append(d);ul.append(li);};
+    if(!centers.length) row('No stock that day','0');
+    centers.forEach((c)=>row((city?'':c.city+' ')+c.center,num(c.counted)));
+    if(city&&r.arrived) row('Received since then','+'+num(r.arrived));
+    box.append(section('Counted in each warehouse on '+asof,ul));
+  }
+  const code=DATA.codes[product];
+  if(code){
+    const s=section('Check on Seller Central',link('pt-go',SC+'/amazonsell/manage-products?view=all&pageSize=25&term='+encodeURIComponent(code.asin)+'&pageIndex=0','Open this product'),
+      make('p','pt-n','Shows the total for all of India. Its Inbound figure leaves out shipments already being received.'),
+      link('pt-go two',SC+'/reportcentral/LEDGER_REPORT/0','Open the warehouse report'));
+    const copy=make('button','pt-copy','Copy '+code.sku),p=make('p','pt-n','Paste this code under Merchant SKU to see stock warehouse by warehouse. ');
+    copy.type='button';copy.onclick=async()=>{try{await navigator.clipboard.writeText(code.sku);copy.textContent='Copied';}catch{copy.textContent='Could not copy: '+code.sku;}setTimeout(()=>{copy.textContent='Copy '+code.sku;},2000);};
+    p.append(copy);s.append(p,make('p','pt-n','You need to be signed in to Seller Central in this browser.'));box.append(s);
+  }
+  panel.replaceChildren(box);panel.showModal();panel.scrollTop=0;
+}
+const opener=(e)=>e.target.closest&&e.target.closest('[data-open]');
+document.addEventListener('click',(e)=>{const t=opener(e);if(t&&DATA)show(t.dataset.open,t.dataset.city);else if(e.target===panel)panel.close();});
+document.addEventListener('keydown',(e)=>{const t=opener(e);if(t&&DATA&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(t.dataset.open,t.dataset.city);}});
+
+/* Loading, and again every 10 minutes while the page is open */
+const bad=document.querySelector('.pt-bad');let lastTry=0;
+async function load(){
+  lastTry=Date.now();
+  try{
+    const res=await fetch(FEED,{signal:AbortSignal.timeout(20000)});if(!res.ok)throw new Error(res.status);
+    const d=await res.json();if(!Array.isArray(d.stock)||!d.stock.length)throw new Error('empty');
+    DATA=d;FAILED=false;bad.hidden=true;
+  }catch(e){console.error('load',e);FAILED=true;bad.querySelector('span').textContent=DATA?'Could not refresh just now. These are the last numbers that loaded.':'The numbers did not load. Check your internet connection and try again.';bad.hidden=false;}
+  redraw();
+}
+bad.querySelector('button').onclick=load;
+const stale=()=>{if(!document.hidden&&Date.now()-lastTry>6e5)load();};
+setInterval(stale,6e4);document.addEventListener('visibilitychange',stale);
+let wide=innerWidth,wait;addEventListener('resize',()=>{if(innerWidth===wide)return;wide=innerWidth;clearTimeout(wait);wait=setTimeout(redraw,120);});
+redraw();load();
+</script>
+</body>
+</html>
